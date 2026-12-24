@@ -1,23 +1,35 @@
-# Veo 3.1 Lite image-to-video app with the Leap API
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/leap-ai/veo-image-to-video/main/artwork/mobile-dark.webp">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/leap-ai/veo-image-to-video/main/artwork/mobile.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/leap-ai/veo-image-to-video/main/artwork/desktop-dark.webp">
+  <img src="https://raw.githubusercontent.com/leap-ai/veo-image-to-video/main/artwork/desktop.webp" width="100%" alt="Image to video. A still of a giant jellyfish floating over a desert town, from the Veo 3.1 Lite gallery.">
+</picture>
 
-Animate a first frame with JavaScript. Track an asynchronous job and recover after a reload.
+# Veo 3.1 Lite image to video with Node.js
 
-[Use this template](https://github.com/leap-ai/veo-image-to-video/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=veo-image-to-video_docs) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=veo-image-to-video_readme)
+Animate a first frame, track progress and resume the same run after a reload. [Make your own](#connect-to-leap).
 
-## Try the local demo
+[Use this template](https://github.com/leap-ai/veo-image-to-video/generate) · [Leap docs](https://www.tryleap.ai/docs/examples/photo-to-video?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=veo-image-to-video_docs) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=veo-image-to-video_readme)
 
-Use Node.js 22.13 or newer. No API key or package install needed. The demo runs entirely on your computer.
+**Local demo** · Node.js 22.13 or newer · No key or package install
 
 ```sh
 git clone https://github.com/leap-ai/veo-image-to-video.git
-cd veo-image-to-video
-npm test
-npm start
+cd veo-image-to-video && npm start
 ```
 
 Open [http://127.0.0.1:4312](http://127.0.0.1:4312). Select **Check price**, then **Run demo**. Reload the tab while the job runs. Play the [four-second local sample](sample.mp4). The demo always uses the same illustration and clip.
 
+The header shows a still from [Leap’s gallery](https://www.tryleap.ai/models/google/veo-3.1-lite?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=veo-image-to-video_gallery). Live results vary. Use a landscape still you have permission to share. For a floating subject like the one above, try **Slow push in. The jellyfish drifts gently above the rooftops. Keep the horizon still.** Choose **4 seconds** and **16:9**.
+
+<details>
+<summary>See the local demo and run its tests</summary>
+
 ![Veo first frame with duration, shape and progress controls](preview.png)
+
+Run `npm test` to check success and error cases offline.
+
+</details>
 
 ## Turn a still into a four-second shot
 
@@ -92,6 +104,6 @@ For a 401, check the key on the server. For a 403, check its scopes.
 For a 402, check your [plan and credit](https://www.tryleap.ai/docs/pricing?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=veo-image-to-video_docs).
 For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=veo-image-to-video_docs).
 
-The Leap mark identifies the API provider. Replace it with your own branding for your project.
+The MIT license covers the code. Replace the Leap branding and artwork when you publish your own app.
 
 [More Leap examples](https://github.com/leap-ai) · [MIT license](LICENSE)

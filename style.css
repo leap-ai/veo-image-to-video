@@ -254,3 +254,9 @@ video {
 video {
   aspect-ratio: 16/9;
 }
+
+.mark {
+  width: 27px;
+  height: 27px;
+  border-radius: 7px;
+}

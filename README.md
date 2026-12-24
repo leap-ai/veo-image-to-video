@@ -57,4 +57,6 @@ For a 401, check the key on the server. For a 403, check its scopes.
 For a 402, check your [plan and credit](https://www.tryleap.ai/docs/pricing).
 For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors).
 
+The Leap mark identifies the API provider. Replace it with your own branding for your project.
+
 [More Leap examples](https://github.com/leap-ai) · [MIT license](LICENSE)

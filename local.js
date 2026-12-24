@@ -2,6 +2,7 @@ import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 
 const assets = new Map([
+  ["/leap.png", "image/png"],
   ["/", "text/html"],
   ["/style.css", "text/css"],
   ["/client.js", "text/javascript"],

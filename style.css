@@ -252,7 +252,7 @@ video {
   font-weight: 600;
 }
 video {
-  aspect-ratio: 16/9;
+  aspect-ratio: auto;
 }
 
 .mark {

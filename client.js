@@ -8,7 +8,11 @@ async function post(path, body = {}) {
     body: JSON.stringify(body),
   });
   const data = await response.json();
-  if (!response.ok) throw Error(data.error || "Use the local server address.");
+  if (!response.ok)
+    throw Object.assign(Error(data.error || "Use the local server address."), {
+      rejected: data.rejected,
+      beforeSubmission: data.beforeSubmission,
+    });
   return data;
 }
 const message = (text) => ($("status").textContent = text);
@@ -20,8 +24,27 @@ const hideQuote = () => {
   quote = null;
   go.textContent = "Check price";
 };
-form.oninput = hideQuote;
-reset.onclick = () => {
+
+reset.onclick = async () => {
+  if (!active && quote) {
+    reset.disabled = true;
+    try {
+      await post("/discard", quote);
+    } catch (error) {
+      message(
+        error.message + " Check the uploaded file in Leap. Reload to reset.",
+      );
+      reset.disabled = false;
+      return;
+    }
+    reset.disabled = false;
+    reset.hidden = true;
+    lock(false);
+    go.hidden = false;
+    hideQuote();
+    message("Check the price again after your changes.");
+    return;
+  }
   sessionStorage.removeItem(storage);
   location.reload();
 };
@@ -47,7 +70,11 @@ async function track() {
         $("still").hidden = true;
         $("media").hidden = false;
         $("steps").textContent = "3 / 3   Complete";
-        message((live ? "Complete" : "Demo complete") + id);
+        message(
+          (live ? "Complete" : "Demo complete") +
+            id +
+            (result.sourcePending ? " Check the uploaded file in Leap." : ""),
+        );
         reset.hidden = false;
         reset.textContent = "Start over";
         go.hidden = true;
@@ -55,7 +82,13 @@ async function track() {
         return;
       }
       if (["failed", "canceled"].includes(result.status)) {
-        message("Run " + result.status + ". No charge." + id);
+        message(
+          "Run " +
+            result.status +
+            ". No charge." +
+            id +
+            (result.sourcePending ? " Check the uploaded file in Leap." : ""),
+        );
         sessionStorage.removeItem(storage);
         go.hidden = true;
         reset.hidden = false;
@@ -72,7 +105,29 @@ async function track() {
     }
     throw Error("Status checks paused. Resume to check this run.");
   } catch (error) {
-    message(error.message + " Check Leap before you start a new run.");
+    if (error.rejected) {
+      message(error.message);
+      sessionStorage.removeItem(storage);
+      go.hidden = true;
+      reset.hidden = false;
+      reset.textContent = "Start over";
+      return;
+    }
+    if (error.beforeSubmission) {
+      sessionStorage.removeItem(storage);
+      quote ??= { token: active.token };
+      active = null;
+      controls.disabled = false;
+      reset.hidden = false;
+      reset.textContent = "Discard quote and upload";
+      go.hidden = true;
+      message(error.message + " No run started.");
+      return;
+    }
+    message(
+      error.message +
+        " This run may have started. Check your Leap runs before you start another.",
+    );
     go.textContent = "Resume this run";
     controls.disabled = false;
     reset.hidden = false;
@@ -104,6 +159,9 @@ form.onsubmit = async (event) => {
         });
       }
       quote = await post("/quote", input);
+      lock(true);
+      reset.hidden = false;
+      reset.textContent = "Discard quote and upload";
       go.textContent = (live ? "Generate" : "Run demo") + " · $" + quote.cost;
       message(
         live
@@ -113,6 +171,8 @@ form.onsubmit = async (event) => {
       controls.disabled = false;
       return;
     }
+    reset.hidden = true;
+    reset.textContent = "Start over";
     active = { token: quote.token, path: "/start", live };
     sessionStorage.setItem(storage, JSON.stringify(active));
     lock(true);
@@ -127,7 +187,7 @@ try {
   live = (await post("/mode")).live;
   $("mode").textContent = live ? "Live" : "Local demo";
   $("notice").textContent = live
-    ? "Check price uploads the image to your Leap workspace. Generate uses paid credit."
+    ? "Check price uploads the image to your Leap workspace. Generate uses paid credit. The app requests file deletion on discard or completion."
     : "The demo uses local files. No API key or network call to Leap.";
   $("upload").hidden = !live;
   $("frame").required = live;

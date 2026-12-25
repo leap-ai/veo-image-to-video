@@ -20,7 +20,13 @@ cd veo-image-to-video && npm start
 
 Open [http://127.0.0.1:4312](http://127.0.0.1:4312). Select **Check price**, then **Run demo**. Reload the tab while the job runs. Play the [four-second local sample](sample.mp4). The demo always uses the same illustration and clip.
 
-The header shows a still from [Leap’s gallery](https://www.tryleap.ai/models/google/veo-3.1-lite?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=veo-image-to-video_gallery). Live results vary. Use a landscape still you have permission to share. For a floating subject like the one above, try **Slow push in. The jellyfish drifts gently above the rooftops. Keep the horizon still.** Choose **4 seconds** and **16:9**.
+## Clips made with Veo 3.1 Lite
+
+[![Three Veo clips show a desert jellyfish, a subway passenger and a living room in a forest.](artwork/gallery.webp)](https://www.tryleap.ai/models/google/veo-3.1-lite?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=veo-image-to-video_gallery)
+
+[Watch the clips on Leap](https://www.tryleap.ai/models/google/veo-3.1-lite?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=veo-image-to-video_gallery). These are examples from the public catalog. Your results will vary.
+
+Use a landscape still you have permission to share. For a floating subject like the one in the gallery, try **Slow push in. The jellyfish drifts gently above the rooftops. Keep the horizon still.** Choose **4 seconds** and **16:9**.
 
 <details>
 <summary>See the local demo and run its tests</summary>
